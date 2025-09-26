@@ -75,6 +75,7 @@ public class MatchScoreServlet extends HttpServlet {
             response.sendRedirect(getReferer(request));
         } else {
             finishedMatchesPersistenceService.saveMatch(matchModel);
+            ongoingMatchesService.finishMatch(matchModel.getId());
             response.sendRedirect(request.getContextPath() + "/matches");
         }
     }

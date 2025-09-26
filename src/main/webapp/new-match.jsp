@@ -24,9 +24,11 @@
                         <p style="color: red;">${errorMessage}</p>
                     </c:if>
                     <label class="label-player" for="playerOne">Player one</label>
-                    <input class="input-player" placeholder="Name" type="text" required title="Enter a name" name="playerOne">
+                    <input class="input-player" id="playerOne" value="${playerOne}" placeholder="Name" type="text"
+                           required title="Enter a name" name="playerOne">
                     <label class="label-player" for="playerTwo">Player two</label>
-                    <input class="input-player" placeholder="Name" type="text" required title="Enter a name" name="playerTwo">
+                    <input class="input-player" id="playerTwo" value="${playerTwo}" placeholder="Name" type="text"
+                           required title="Enter a name" name="playerTwo">
                     <input class="form-button" type="submit" value="Start">
                 </form>
             </div>

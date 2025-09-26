@@ -53,10 +53,10 @@ public class MatchDao {
         try {
             Session session = getSessionFactory().getCurrentSession();
             transaction = session.beginTransaction();
-            String hql = "select count(*) from MatchEntity e where e.playerEntity1.name = :playerName " +
-                    "OR e.playerEntity2.name = :playerName";
+            String hql = "select count(*) from MatchEntity e where e.playerEntity1.name like :playerName " +
+                    "OR e.playerEntity2.name like :playerName";
             Query<Long> query = session.createQuery(hql, Long.class);
-            query.setParameter("playerName", playerName);
+            query.setParameter("playerName", "%" + playerName + "%");
             Long count = query.uniqueResult();
             transaction.commit();
             return count != null ? count : 0;
@@ -90,7 +90,7 @@ public class MatchDao {
         return matches;
     }
 
-    public List<MatchEntity> findByPlayerName(String playerName) {
+    public List<MatchEntity> findByPlayerName(String playerName, int currentPageNumber, int pageSize) {
         List<MatchEntity> matches = new ArrayList<>();
 
         if (playerName == null) {
@@ -100,10 +100,14 @@ public class MatchDao {
         try {
             Session session = getSessionFactory().getCurrentSession();
             transaction = session.beginTransaction();
-            String hql = "from MatchEntity e where e.playerEntity1.name = :playerName " +
-                    "OR e.playerEntity2.name = :playerName";
-            matches = session.createQuery(hql, MatchEntity.class)
-                    .setParameter("playerName", playerName).list();
+            currentPageNumber--;
+            String hql = "from MatchEntity e where e.playerEntity1.name like :playerName " +
+                    "OR e.playerEntity2.name like :playerName";
+            Query<MatchEntity> query = session.createQuery(hql, MatchEntity.class)
+                    .setParameter("playerName", "%" + playerName + "%");
+            query.setFirstResult(currentPageNumber * pageSize);
+            query.setMaxResults(pageSize);
+            matches = query.list();
             transaction.commit();
         } catch (HibernateException e) {
             if (transaction != null) {

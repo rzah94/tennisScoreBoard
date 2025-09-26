@@ -28,6 +28,8 @@ public class NewMatchServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        request.setAttribute("playerOne", "");
+        request.setAttribute("playerTwo", "");
         request.getRequestDispatcher("new-match.jsp").forward(request, response);
     }
 
@@ -37,13 +39,18 @@ public class NewMatchServlet extends HttpServlet {
         String playerOneName = request.getParameter("playerOne");
         String playerTwoName = request.getParameter("playerTwo");
 
+        request.setAttribute("playerOne", playerOneName);
+        request.setAttribute("playerTwo", playerTwoName);
+
         if (!PlayerValidator.isNameValid(playerOneName)) {
-            request.setAttribute("errorMessage", "Имя первого игрока невалидно");
+            request.setAttribute("errorMessage", "Имя первого игрока невалидно - допускаются буквы, пробелы, " +
+                    "дефисы и 2-120 символа");
             request.getRequestDispatcher("new-match.jsp").forward(request, response);
             return;
         }
         if (!PlayerValidator.isNameValid(playerTwoName)) {
-            request.setAttribute("errorMessage", "Имя второго игрока невалидно");
+            request.setAttribute("errorMessage", "Имя второго игрока невалидно - допускаются буквы, пробелы, " +
+                    "дефисы и 2-120 символа");
             request.getRequestDispatcher("new-match.jsp").forward(request, response);
             return;
         }
@@ -54,8 +61,8 @@ public class NewMatchServlet extends HttpServlet {
             return;
         }
 
-        PlayerScoreModel playerOne = playerService.savePlayer(playerOneName);
-        PlayerScoreModel playerTwo = playerService.savePlayer(playerTwoName);
+        PlayerScoreModel playerOne = playerService.savePlayer(playerOneName.trim());
+        PlayerScoreModel playerTwo = playerService.savePlayer(playerTwoName.trim());
 
         UUID matchId = ongoingMatchesService.createNewMatch(playerOne, playerTwo);
         response.sendRedirect(request.getContextPath() + "/match-score?uuid=" + matchId);

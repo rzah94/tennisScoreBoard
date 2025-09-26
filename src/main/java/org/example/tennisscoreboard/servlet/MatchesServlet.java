@@ -39,7 +39,6 @@ public class MatchesServlet extends HttpServlet {
         }
 
         request.setAttribute("filterByPlayerName", filterByPlayerName);
-
         request.getRequestDispatcher("/matches.jsp").forward(request, response);
     }
 

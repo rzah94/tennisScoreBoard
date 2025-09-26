@@ -37,7 +37,7 @@ public class FinishedMatchesPersistenceService {
     }
 
     public MatchPageModel getAllMatchesByPlayerName(String playerName, int currentPageNumber, int pageSize) {
-        List<MatchScoreModel> matches = matchDao.findByPlayerName(playerName).stream()
+        List<MatchScoreModel> matches = matchDao.findByPlayerName(playerName, currentPageNumber, pageSize).stream()
                 .map(MatchMapper::toModel)
                 .collect(Collectors.toList());
 
